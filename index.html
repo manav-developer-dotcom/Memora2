@@ -1,0 +1,104 @@
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Search, ShieldCheck, Zap, CreditCard, FileText, Lock, ChevronRight, BarChart } from 'lucide-react';
+
+export default function MemoraWebsite() {
+  const [view, setView] = useState('landing');
+  const [demoState, setDemoState] = useState('idle');
+
+  return (
+    <div className="bg-warm-white dark:bg-charcoal min-h-screen text-gray-900 dark:text-gray-100 transition-colors duration-500">
+      {/* 1. Hero */}
+      <section className="h-screen flex flex-col items-center justify-center text-center px-6">
+        <motion.h1 className="text-6xl md:text-8xl font-extrabold mb-6 tracking-tight">Your brain has too many tabs open.</motion.h1>
+        <p className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mb-10">
+          Memora remembers your purchases, invoices, warranties, subscriptions, and recurring payments—so you don’t have to.
+        </p>
+        
+        {/* 2 & 3. Interactive Demo */}
+        <div className="w-full max-w-4xl">
+          <DemoEngine demoState={demoState} setDemoState={setDemoState} />
+        </div>
+      </section>
+
+      {/* 4. Dashboard Preview */}
+      <section className="py-20 px-6 max-w-6xl mx-auto">
+        <h2 className="text-4xl font-bold mb-12">Your Digital Memory</h2>
+        <div className="grid md:grid-cols-3 gap-6">
+          <DashboardCard title="Money Leak Detector" value="₹6,840 Saved" icon={<Zap />} />
+          <DashboardCard title="Invoice Vault" value="482 Docs" icon={<FileText />} />
+          <DashboardCard title="AI Search" value="Active" icon={<Search />} />
+        </div>
+      </section>
+
+      {/* 5-9. Modular Sections (Trust, Roadmap, etc.) */}
+      <TrustCenter />
+      <Roadmap />
+      <Footer />
+    </div>
+  );
+}
+
+// Sub-Components
+const DemoEngine = ({ demoState, setDemoState }) => (
+  <div className="bg-white dark:bg-gray-800 p-8 rounded-3xl shadow-xl border border-gray-100 dark:border-gray-700">
+    {demoState === 'idle' && (
+      <button onClick={() => setDemoState('scanning')} className="bg-indigo-600 text-white px-10 py-4 rounded-full font-bold">Try Interactive Demo</button>
+    )}
+    {demoState === 'scanning' && (
+      <div className="space-y-4">
+        <p className="text-indigo-500 animate-pulse">Connecting to your digital footprint...</p>
+        <div className="h-2 bg-gray-200 rounded-full overflow-hidden"><motion.div className="h-full bg-emerald-500" animate={{ width: ['0%', '100%'] }} transition={{ duration: 3 }} onAnimationComplete={() => setDemoState('complete')} /></div>
+      </div>
+    )}
+    {demoState === 'complete' && (
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <Stat label="Orders" value="247" />
+        <Stat label="Warranties" value="18" />
+        <Stat label="Subscriptions" value="11" />
+        <Stat label="Savings" value="₹6,840" />
+      </div>
+    )}
+  </div>
+);
+
+const TrustCenter = () => (
+  <section className="py-20 px-6 bg-indigo-900 text-white text-center">
+    <ShieldCheck size={48} className="mx-auto mb-6 text-emerald-400" />
+    <h2 className="text-3xl font-bold mb-4">Privacy is our Product</h2>
+    <p className="max-w-xl mx-auto opacity-80">Memora uses bank-level AES-256 encryption. We are read-only, we do not store your credentials, and you own your data entirely.</p>
+  </section>
+);
+
+const Roadmap = () => (
+  <section className="py-20 px-6 max-w-6xl mx-auto">
+    <h3 className="text-2xl font-bold mb-8">The Future of Memora</h3>
+    <div className="flex gap-4 overflow-x-auto pb-4">
+      {['Family Sharing', 'Travel Wallet', 'Insurance Hub', 'Predictive AI'].map(item => (
+        <div key={item} className="px-6 py-3 border border-gray-200 rounded-full text-sm font-medium">{item}</div>
+      ))}
+    </div>
+  </section>
+);
+
+const Footer = () => (
+  <footer className="py-12 text-center border-t border-gray-200 dark:border-gray-800">
+    <p className="text-gray-500">© 2026 Memora Technologies. All rights reserved.</p>
+  </footer>
+);
+
+// Helpers
+const DashboardCard = ({ title, value, icon }) => (
+  <div className="p-8 bg-white dark:bg-gray-800 rounded-3xl border border-gray-100 dark:border-gray-700 shadow-sm">
+    <div className="text-indigo-600 mb-4">{icon}</div>
+    <h3 className="font-bold text-lg">{title}</h3>
+    <p className="text-emerald-500 text-2xl font-bold">{value}</p>
+  </div>
+);
+
+const Stat = ({ label, value }) => (
+  <div className="text-center">
+    <p className="text-gray-500 text-xs uppercase">{label}</p>
+    <p className="text-2xl font-bold">{value}</p>
+  </div>
+);
